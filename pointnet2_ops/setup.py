@@ -26,7 +26,9 @@ setup(
             sources=_ext_sources,
             extra_compile_args={
                 "cxx": ["-O3"],
-                "nvcc": ["-O3", "-Xfatbin", "-compress-all"],
+                "nvcc": ["-O3", "-Xfatbin", "-compress-all",
+                        "-gencode", "arch=compute_110,code=sm_110"],
+
             },
             include_dirs=[osp.join(this_dir, _ext_src_root, "include")],
         )
